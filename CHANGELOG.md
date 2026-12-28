@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4
+- Default M03/M05 spindle mode without an RPM word; optional RPM-controlled or manual operation and optional spindle verification pause.
+- Configurable final Z-only retract after cutting, represented in animated paths and travel-span checks.
+- Editable G-code, comment support, exact edited-text export and copy, original-code restoration and warnings for executable edits.
+- Older presets remain compatible; missing final Z defaults to at least the existing clearance height.
+
 ## 1.3
 - Variable rectangular hole arrays: integer rows and columns, fitted or fixed X/Y pitch.
 - Serpentine positioning; independent margins and overlap, clearance, and program-size checks.
