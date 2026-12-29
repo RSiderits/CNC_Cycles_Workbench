@@ -6,7 +6,7 @@ A standalone browser-based CAM utility for generating explicit G-code for small 
 
 **Offline use:** Download `index.html` from this repository and open it in a modern browser. The same application runs locally.
 
-## Version 1.4
+## Version 1.5
 
 - Rectangular and rounded rectangular profiles (optional mounting holes)
 - Rectangular and circular pockets
@@ -18,6 +18,18 @@ A standalone browser-based CAM utility for generating explicit G-code for small 
 - 2D, side, and rotatable 3D toolpath previews; animated playback and estimated machining time
 - Editable G-code window: add comments or modify commands; Copy and Save use the current text
 - Local presets and export to `.ngc`, `.fgc`, or `.nc`
+- Cycle queue: up to 30 ordered operations, individual XY placement and machining settings, shared setup, color-coded combined simulation, manual tool-change pauses and project JSON save/load
+
+## Multi-operation jobs
+
+1. Configure any cycle as usual. Set its X/Y anchor (lower left or center) and position offsets in **Position in cycle queue**. The offsets refer to one common work zero. Add to queue.
+2. Configure another cycle, including its geometry, depth, cutter and feeds, then add it. Edit, duplicate, reorder or remove queue rows as desired. Cut interior features before through-cut profiles that could release the part.
+3. Expand **Shared job settings** to set clearance, final retract height, spindle mode/RPM, and optional combined travel-span limits. These initially copy the first operation. The units from Machining setup apply to the entire job; stored distances are internally millimeters.
+4. A different cutter diameter requires the explicit manual tool-change checkbox on the later operation. The job retracts to the configured final Z, stops the configured spindle and issues M00. The operator must verify the spindle has stopped, change the tool safely, re-establish tool length/Z0, keep the same XY zero, and verify clearance before starting again. There is no automatic tool changer or tool setter. A manual spindle must be controlled by the operator.
+5. Click **Generate combined toolpath**. The colored preview is a single continuous program, with safe-Z XY repositioning and one final M30. Spindle commands are emitted at the beginning/end and where requested tool changes require them. Review the order, tool and position of each operation in FlashCut.
+6. **Save project** exports the queue and setup as JSON (including SVG geometry if used); **Open project** restores it. Save edited G-code separately via the existing editor and Save G-code. Presets are single-cycle setups, not project files.
+
+Job limit: 30 operations and 50,000 generated moves. The combined preview represents commanded cutter-center geometry, not remaining stock, actual machine position or collision detection. The simulated time excludes pauses and manual tool changes.
 
 ## SVG convention
 
