@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5
+- Multi-cycle queue, up to 30 operations, with per-operation depth, tool, feed rates, geometry and independent X/Y placement.
+- Edit, duplicate, reorder and remove operations; shared job settings and explicit manual tool-change pause for different cutter diameters.
+- Unified G-code, safe-Z transitions, final retract, combined travel-span checks, color-coded toolpath and active-tool visualization.
+- Portable JSON project save/load including SVG sources and shared settings.
+
 ## 1.4
 - Default M03/M05 spindle mode without an RPM word; optional RPM-controlled or manual operation and optional spindle verification pause.
 - Configurable final Z-only retract after cutting, represented in animated paths and travel-span checks.
