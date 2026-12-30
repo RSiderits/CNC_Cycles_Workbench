@@ -6,7 +6,7 @@ A standalone browser-based CAM utility for generating explicit G-code for small 
 
 **Offline use:** Download `index.html` from this repository and open it in a modern browser. The same application runs locally.
 
-## Version 1.5
+## Version 1.6
 
 - Rectangular and rounded rectangular profiles (optional mounting holes)
 - Rectangular and circular pockets
@@ -14,6 +14,7 @@ A standalone browser-based CAM utility for generating explicit G-code for small 
 - Configurable rectangular hole arrays, fitted between margins or spaced by independent X/Y pitch
 - Surface milling and slot milling
 - SVG stroke cutting and black-filled pocket milling
+- Text engraving: single-line, outline and recessed raster lettering with two embedded outline font weights, multiline layout and rotation
 - Metric and imperial units, depth passes, cutter offsets on supported cycles, safe-Z repositioning, separate final Z retract, and manual or programmable spindle settings
 - 2D, side, and rotatable 3D toolpath previews; animated playback and estimated machining time
 - Editable G-code window: add comments or modify commands; Copy and Save use the current text
@@ -30,6 +31,16 @@ A standalone browser-based CAM utility for generating explicit G-code for small 
 6. **Save project** exports the queue and setup as JSON (including SVG geometry if used); **Open project** restores it. Save edited G-code separately via the existing editor and Save G-code. Presets are single-cycle setups, not project files.
 
 Job limit: 30 operations and 50,000 generated moves. The combined preview represents commanded cutter-center geometry, not remaining stock, actual machine position or collision detection. The simulated time excludes pauses and manual tool changes.
+
+## Text engraving
+
+1. Choose **Text engraving** and type up to 160 printable ASCII characters on at most eight lines.
+2. Select single-line strokes, outline lettering, or recessed/pocket lettering. Outline and pocket styles use embedded DejaVu Sans Regular or Bold glyph outlines; single-line strokes are an original workshop alphabet.
+3. Enter the capital letter height (descenders and multiple lines may extend the bounds), width percentage, extra character spacing, line pitch, alignment, rotation and a separate engraving depth. Set your actual cutter diameter, depth per pass, feed, plunge, safe Z and spindle mode in Machining setup.
+4. Generate and inspect the preview. The XY anchor refers to the rotated visible text bounds. Queue text with other cycles using XY offsets and manual tool-change pauses as needed. Save presets/project and export G-code normally.
+5. Single-line and outline engraving use centerlines without G41/G42 compensation. For V-bit stroke/outline engraving, the diameter setting represents the effective cutting width at final depth; V-bit geometry is not simulated. Recessed lettering uses a flat center-cutting mill and conservative clipped raster toolpaths with nominal radius plus 0.025 mm allowance. Counters are preserved, but narrow strokes and curved edges may retain stock. The generator rejects overlapping glyph bounds and components into which the cutter does not fit.
+
+All lettering is available offline. DejaVu Sans glyph data is distributed under the Bitstream Vera font license, included in the HTML source; DejaVu changes are public domain. No font downloads or external libraries are required.
 
 ## SVG convention
 
