@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6
+- Eleventh cycle: text engraving with original single-line ASCII glyphs and embedded DejaVu Sans regular/bold contour lettering.
+- Single-line, outline and recessed modes; capital height, width scale, spacing, multiline alignment, rotation and independent engraving depth.
+- Conservative pocket raster preserves enclosed counters; rejects cutter-fit failures and overlapping glyph bounds. Residual stock may remain.
+- Existing queue, depth passes, previews, presets, project files, and editable G-code exports support text.
+
 ## 1.5
 - Multi-cycle queue, up to 30 operations, with per-operation depth, tool, feed rates, geometry and independent X/Y placement.
 - Edit, duplicate, reorder and remove operations; shared job settings and explicit manual tool-change pause for different cutter diameters.
